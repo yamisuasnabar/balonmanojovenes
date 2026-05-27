@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Domina el Balonmano!</title>
+    
+    <!-- Meta Theme Color -->
+    <meta name="theme-color" content="#0F172A">
+    
+    <!-- Google Fonts: Oswald (Títulos deportivos) e Inter (Cuerpo moderno) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- PWA Manifest Injector -->
+    <link rel="manifest" id="manifest">
+
+    <style>
+        :root {
+            /* Paleta Deportiva / Dark Mode */
+            --bg-dark: #0F172A;       /* Slate 900 */
+            --card-bg: #1E293B;       /* Slate 800 */
+            --text-main: #F8FAFC;     /* Slate 50 */
+            --text-muted: #94A3B8;    /* Slate 400 */
+            
+            /* Acentos Neón */
+            --accent-orange: #F97316; /* Naranja Energía */
+            --accent-cyan: #0EA5E9;   /* Azul Táctico */
+            --accent-green: #10B981;  /* Verde Éxito */
+            --accent-red: #EF4444;    /* Rojo Alerta */
+            --border-color: #334155;  /* Slate 700 */
+        }
+
+        /* --- Estilos Base --- */
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .title-font {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Accesibilidad --- */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* --- Animaciones CSS Principales --- */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+            70% { box-shadow: 0 0 20px 10px rgba(249, 115, 22, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- Componentes --- */
+        .hero-icon {
+            font-size: 6rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px rgba(14, 165, 233, 0.5));
+            margin-bottom: -10px;
+        }
+
+        .intro-text {
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* Tarjetas (Cards) con Hover Deportivo */
+        .info-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: var(--border-color);
+            transition: background 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--text-muted);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .info-card.hover-orange:hover::before { background: var(--accent-orange); }
+        .info-card.hover-cyan:hover::before { background: var(--accent-cyan); }
+        .info-card.hover-green:hover::before { background: var(--accent-green); }
+        .info-card.hover-red:hover::before { background: var(--accent-red); }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .central-idea {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #2a1a12 100%);
+            border: 1px solid var(--accent-orange);
+            box-shadow: inset 0 0 20px rgba(249, 115, 22, 0.1);
+        }
+        .central-idea h2 {
+            font-size: 4rem;
+            color: var(--accent-orange);
+            text-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+        }
+
+        /* SVG Field */
+        .field-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        /* --- EFECTOS HOVER ESPECIALES (Prismic Style Adaptado a Dark Mode) --- */
+
+        /* Efecto 11: Sweep to Right (Llenado hacia la derecha - Quiz Buttons) */
+        .hover-effect-11 {
+            position: relative;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 6px;
+            z-index: 1;
+            overflow: hidden;
+            transition: color 0.4s;
+            font-weight: 600;
+        }
+        .hover-effect-11::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--accent-cyan);
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+            transition: transform 0.4s ease-out;
+        }
+        .hover-effect-11:hover, .hover-effect-11:focus {
+            color: var(--bg-dark);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+        }
+        .hover-effect-11:hover::before, .hover-effect-11:focus::before {
+            transform: scaleX(1);
+        }
+
+        /* Efecto 12: Underline Reveal (Subrayado que se expande - Footer) */
+        .hover-effect-12 {
+            display: inline-block;
+            position: relative;
+            color: var(--accent-orange);
+            text-decoration: none;
+            font-weight: 700;
+            padding-bottom: 2px;
+        }
+        .hover-effect-12::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-orange);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        .hover-effect-12:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Efecto 13: Icon Slide / Text Shift (Desplazamiento en la lista de pasos) */
+        .step-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-green);
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease, background-color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        /* Comportamiento Hover Efecto 13 */
+        .step-item:hover {
+            transform: translateX(10px);
+            background-color: #233446; /* Ligeramente más claro */
+            box-shadow: -5px 5px 15px rgba(0,0,0,0.2);
+            border-left-color: var(--accent-green);
+        }
+        .step-number {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            width: 40px;
+            height: 40px;
+            border-radius: 4px; /* Cuadrado deportivo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            transition: transform 0.3s, background 0.3s, color 0.3s;
+        }
+        .step-item:hover .step-number {
+            transform: translateX(5px);
+            background: var(--accent-green);
+            color: var(--bg-dark);
+        }
+
+        /* Quiz Styles */
+        .quiz-btn.correct {
+            background-color: var(--accent-green) !important;
+            color: var(--bg-dark) !important;
+            border-color: var(--accent-green) !important;
+        }
+        .quiz-btn.correct::before { background-color: var(--accent-green) !important; }
+        
+        .quiz-btn.wrong {
+            background-color: var(--accent-red) !important;
+            color: var(--text-main) !important;
+            border-color: var(--accent-red) !important;
+            animation: shake 0.4s;
+        }
+        .quiz-btn.wrong::before { display: none; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        /* PWA Banner */
+        #pwa-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            color: var(--text-main);
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            display: none;
+            z-index: 1000;
+            animation: slideUp 0.5s forwards;
+            min-width: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        footer {
+            background-color: #0b1121; /* Aún más oscuro */
+            color: var(--text-muted);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid var(--border-color);
+            margin-top: 60px;
+        }
+
+        /* Utilidades Generales */
+        .touch-target {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        .badge-sport {
+            background: transparent;
+            border: 1px solid var(--accent-orange);
+            color: var(--accent-orange);
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="container text-center pt-5 pb-4">
+        <div class="hero-icon" aria-hidden="true">🤾‍♂️</div>
+        <h1 class="display-3 mt-2 text-white">Domina el <span style="color: var(--accent-cyan);">Balonmano</span></h1>
+        <span class="badge rounded-pill badge-sport fs-6 px-4 py-2 mt-3">EDICIÓN JÓVENES // ESTRATEGIA Y ACCIÓN</span>
+    </header>
+
+    <main class="container mb-5">
+        
+        <!-- SECCIÓN 2: Introducción -->
+        <section class="row justify-content-center mb-5">
+            <div class="col-11 col-md-8">
+                <div class="intro-text">
+                    <strong>Pura adrenalina, velocidad y táctica.</strong> El balonmano es uno de los deportes más intensos y rápidos del mundo. Requiere potencia física, técnica impecable y una mente ágil. ¿Estás listo para entender la cancha?
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Idea Central -->
+        <section class="row justify-content-center mb-5" aria-labelledby="objetivo-title">
+            <div class="col-12 text-center">
+                <div class="info-card central-idea py-5">
+                    <h2 id="objetivo-title" class="mb-2">EL OBJETIVO: MARCAR GOLES</h2>
+                    <p class="fs-4 mb-0" style="color: var(--text-muted);">Vencer a la defensa, superar al portero y reventar la red.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: Datos Clave -->
+        <section class="mb-5" aria-labelledby="datos-title">
+            <h2 id="datos-title" class="text-center mb-4" style="color: var(--text-main);">REGLAS CLAVE <span style="color: var(--accent-orange);">//</span></h2>
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="info-card hover-cyan text-center">
+                        <div class="card-icon">👥</div>
+                        <h3 class="fs-4" style="color: var(--accent-cyan);">7 JUGADORES</h3>
+                        <p class="mb-0 text-muted small">6 atacando/defendiendo y 1 portero por equipo.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="info-card hover-green text-center">
+                        <div class="card-icon">👟</div>
+                        <h3 class="fs-4" style="color: var(--accent-green);">3 PASOS</h3>
+                        <p class="mb-0 text-muted small">Límite máximo que puedes dar con el balón sin botarlo.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="info-card hover-red text-center">
+                        <div class="card-icon">⏱️</div>
+                        <h3 class="fs-4" style="color: var(--accent-red);">30 MINUTOS</h3>
+                        <p class="mb-0 text-muted small">Dos tiempos de alta intensidad y pausas tácticas.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="info-card hover-orange text-center">
+                        <div class="card-icon">🚫</div>
+                        <h3 class="fs-4" style="color: var(--accent-orange);">6 METROS</h3>
+                        <p class="mb-0 text-muted small">Área del portero. Zona prohibida para el resto.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5 y 7: Pasos y Portero -->
+        <section class="row mb-5 g-4">
+            <div class="col-md-6" aria-labelledby="pasos-title">
+                <div class="info-card hover-green">
+                    <h2 id="pasos-title" class="mb-4" style="color: var(--accent-green);">TÉCNICA DE TIRO</h2>
+                    <!-- Efecto CSS 13 (Icon Slide) -->
+                    <div class="step-item" role="listitem">
+                        <div class="step-number">01</div>
+                        <div><strong>Impulso:</strong> Salto en suspensión máximo.</div>
+                    </div>
+                    <div class="step-item" role="listitem">
+                        <div class="step-number">02</div>
+                        <div><strong>Visión:</strong> Analiza al portero en el aire.</div>
+                    </div>
+                    <div class="step-item" role="listitem">
+                        <div class="step-number">03</div>
+                        <div><strong>Ejecución:</strong> Látigo de brazo a las esquinas.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6" aria-labelledby="portero-title">
+                <div class="info-card hover-cyan" style="background: linear-gradient(to bottom right, var(--card-bg), #0f172a);">
+                    <div class="card-icon mb-2">🧤</div>
+                    <h2 id="portero-title" style="color: var(--accent-cyan);">EL PORTERO</h2>
+                    <p class="fs-6 mt-3 text-muted">La última línea de defensa y el primer atacante.</p>
+                    <ul class="fs-6 mt-3 pb-0 mb-0" style="color: var(--text-main);">
+                        <li class="mb-2">Reflejos extremos y lectura corporal del rival.</li>
+                        <li class="mb-2"><strong>El único</strong> autorizado a usar las piernas dentro de su área (6m).</li>
+                        <li>Inicia el contraataque rápido tras un bloqueo.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: El Campo (SVG Rediseñado para Dark Mode) -->
+        <section class="mb-5 text-center" aria-labelledby="campo-title">
+            <h2 id="campo-title" class="mb-4" style="color: var(--text-main);">LA CANCHA <span style="color: var(--accent-orange);">//</span> TERRENO DE JUEGO</h2>
+            <div class="field-container p-3">
+                <svg viewBox="0 0 400 200" width="100%" height="100%" aria-label="Diagrama táctico de una cancha de balonmano" role="img">
+                    <title>Cancha de Balonmano Táctica</title>
+                    <!-- Borde exterior (Suelo de madera oscura o sintético) -->
+                    <rect x="2" y="2" width="396" height="196" fill="#0F172A" stroke="#334155" stroke-width="4"/>
+                    <!-- Línea central -->
+                    <line x1="200" y1="2" x2="200" y2="198" stroke="#334155" stroke-width="2"/>
+                    <!-- Círculo central -->
+                    <circle cx="200" cy="100" r="20" fill="none" stroke="#0EA5E9" stroke-width="2"/>
+                    
+                    <!-- Área Izquierda (6m) -->
+                    <path d="M 2 40 A 60 60 0 0 1 60 100 A 60 60 0 0 1 2 160" fill="rgba(249, 115, 22, 0.15)" stroke="#F97316" stroke-width="2"/>
+                    <!-- Área Derecha (6m) -->
+                    <path d="M 398 40 A 60 60 0 0 0 340 100 A 60 60 0 0 0 398 160" fill="rgba(14, 165, 233, 0.15)" stroke="#0EA5E9" stroke-width="2"/>
+                    
+                    <!-- Líneas de Golpe Franco (9m) - punteadas -->
+                    <path d="M 2 20 A 80 80 0 0 1 80 100 A 80 80 0 0 1 2 180" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="4,4" opacity="0.6"/>
+                    <path d="M 398 20 A 80 80 0 0 0 320 100 A 80 80 0 0 0 398 180" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="4,4" opacity="0.6"/>
+
+                    <!-- Porterías -->
+                    <rect x="0" y="85" width="4" height="30" fill="#EF4444" />
+                    <rect x="396" y="85" width="4" height="30" fill="#EF4444" />
+
+                    <!-- Textos -->
+                    <text x="200" y="25" fill="#94A3B8" font-family="Inter" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="2">40 METROS</text>
+                    <text x="35" y="100" fill="#94A3B8" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle" transform="rotate(-90 35 100)" letter-spacing="1">20M</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 8: Quiz Interactivo -->
+        <section class="info-card text-center mb-4" style="border-top: 4px solid var(--accent-cyan);" aria-labelledby="quiz-title">
+            <h2 id="quiz-title" class="mb-2">DESAFÍO TÁCTICO</h2>
+            <p class="text-muted mb-4">Demuestra lo que has aprendido. Selecciona tu respuesta.</p>
+            <div aria-live="polite" id="quiz-announcer" class="visually-hidden">Comienza el cuestionario.</div>
+            
+            <div id="quiz-container" class="py-2">
+                <h3 id="question-text" class="fs-5 mb-4 text-white" style="font-family: 'Inter', sans-serif;">Cargando pregunta...</h3>
+                
+                <!-- Opciones del Quiz aplicando Efecto CSS 11 (Sweep to Right) -->
+                <div class="d-grid gap-3 col-md-8 mx-auto" id="options-container" role="group" aria-label="Opciones de respuesta">
+                    <!-- Los botones se generan por JS -->
+                </div>
+            </div>
+
+            <div id="quiz-result" class="mt-4 fs-5 fw-bold" style="min-height: 30px;"></div>
+        </section>
+
+    </main>
+
+    <!-- PWA Install Banner -->
+    <div id="pwa-banner" style="display: none;">
+        <div class="text-start">
+            <span class="d-block fw-bold" style="color: var(--accent-cyan);">App Disponible</span>
+            <small class="text-muted">Instala para acceso offline</small>
+        </div>
+        <button id="pwa-btn" class="btn btn-sm text-white fw-bold touch-target" style="background: var(--accent-orange);">INSTALAR</button>
+    </div>
+
+    <!-- SECCIÓN 9: Footer -->
+    <footer>
+        <div class="container">
+            <h3 class="fs-4 mb-4" style="color: var(--text-main);">EL JUEGO NO TERMINA AQUÍ</h3>
+            
+            <!-- Efecto 12 aplicado al texto de autor -->
+            <div class="mt-4 pt-3 border-top" style="border-color: #1e293b !important;">
+                <!-- ✏️ REEMPLAZA: Sonia Suasnabar -->
+                <p class="mb-0 fs-6">Desarrollado por: <strong class="hover-effect-12 pb-1">Sonia Suasnabar Centeno</strong></p>
+                <p class="small text-muted mt-2">Proyecto PWA - Diseño Instruccional Interactivo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT (App + PWA) -->
+    <script>
+        // --- 1. Generación del Manifest Dinámico para la PWA ---
+        const manifest = {
+            "name": "Domina el Balonmano",
+            "short_name": "Balonmano",
+            "start_url": window.location.href,
+            "display": "standalone",
+            "background_color": "#0F172A",
+            "theme_color": "#0F172A",
+            "description": "Infografía interactiva sobre Balonmano para jóvenes.",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤾</text></svg>",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                },
+                {
+                    "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤾</text></svg>",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml"
+                }
+            ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+        document.getElementById('manifest').setAttribute('href', URL.createObjectURL(manifestBlob));
+
+        // --- 2. Registro del Service Worker (Inline via Blob) ---
+        const swCode = `
+            const CACHE_NAME = 'balonmano-youth-v1';
+            self.addEventListener('install', (e) => {
+                e.waitUntil(self.skipWaiting());
+            });
+            self.addEventListener('activate', (e) => {
+                e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+                e.respondWith(
+                    fetch(e.request).catch(() => {
+                        return new Response('Estás offline, pero la app táctica sigue funcionando.', {
+                            headers: { 'Content-Type': 'text/html' }
+                        });
+                    })
+                );
+            });
+        `;
+        const swBlob = new Blob([swCode], {type: 'application/javascript'});
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob))
+                .then(reg => console.log('Service Worker registrado correctamente.'))
+                .catch(err => console.log('Error registrando Service Worker.', err));
+        }
+
+        // --- 3. Lógica del Quiz Interactivo ---
+        const questions = [
+            {
+                q: "En un partido oficial, ¿cuántos jugadores por equipo están en la cancha al mismo tiempo?",
+                options: ["5 (4 en campo + portero)", "7 (6 en campo + portero)", "11 jugadores", "9 jugadores"],
+                correct: 1
+            },
+            {
+                q: "Regla de los pasos: ¿Cuál es el máximo permitido sin botar el balón?",
+                options: ["1 paso", "2 pasos", "3 pasos", "Ilimitado en ataque"],
+                correct: 2
+            },
+            {
+                q: "¿Qué privilegio exclusivo tiene el portero dentro de su área de 6 metros?",
+                options: ["Tocar el balón con los pies", "Lanzar desde fuera del área", "Retener el balón 10 segundos", "Hacer faltas sin sanción"],
+                correct: 0
+            },
+            {
+                q: "Técnica ofensiva: ¿En qué consiste el 'Tiro en Suspensión'?",
+                options: ["Lanzar de espaldas", "Saltar y lanzar antes de caer", "Rodar por el suelo y lanzar", "Lanzar ocultando el balón en la cadera"],
+                correct: 1
+            }
+        ];
+
+        let currentQIndex = 0;
+        const qText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const resultText = document.getElementById('quiz-result');
+        const announcer = document.getElementById('quiz-announcer');
+
+        function loadQuestion() {
+            const currentQ = questions[currentQIndex];
+            qText.innerText = currentQ.q;
+            optionsContainer.innerHTML = '';
+            resultText.innerText = '';
+            
+            announcer.innerText = "Pregunta: " + currentQ.q;
+
+            currentQ.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                // Efecto Hover 11 (Sweep Right adaptado)
+                btn.className = 'btn quiz-btn hover-effect-11 touch-target p-3 fs-6'; 
+                btn.innerText = opt;
+                btn.setAttribute('aria-label', `Opción: ${opt}`);
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = (selectedIndex === questions[currentQIndex].correct);
+            
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                resultText.innerText = '¡RESPUESTA TÁCTICA CORRECTA! ✓';
+                resultText.style.color = 'var(--accent-green)';
+                announcer.innerText = "Correcto.";
+            } else {
+                btnElement.classList.add('wrong');
+                buttons[questions[currentQIndex].correct].classList.add('correct');
+                resultText.innerText = 'INCORRECTO. REVISA LA TEORÍA ✕';
+                resultText.style.color = 'var(--accent-red)';
+                announcer.innerText = "Incorrecto.";
+            }
+
+            setTimeout(() => {
+                currentQIndex = (currentQIndex + 1) % questions.length;
+                loadQuestion();
+            }, 2500);
+        }
+
+        // Iniciar Quiz
+        loadQuestion();
+
+        // --- 4. Lógica de PWA Install Prompt ---
+        let deferredPrompt;
+        const banner = document.getElementById('pwa-banner');
+        const installBtn = document.getElementById('pwa-btn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            setTimeout(() => { banner.style.display = 'flex'; }, 2500);
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                banner.style.display = 'none';
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    console.log('Usuario instaló la PWA');
+                }
+                deferredPrompt = null;
+            }
+        });
+    </script>
+</body>
+</html>
